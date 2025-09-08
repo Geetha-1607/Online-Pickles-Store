@@ -1,0 +1,4 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../utils/auth';
+export default function Login(){ const { login } = useAuth(); const nav = useNavigate(); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [err,setErr]=useState(''); const submit=async(e)=>{ e.preventDefault(); try{ await login(email,password); nav('/'); } catch(e){ setErr('Login failed'); } }; return (<div className='card' style={{maxWidth:400,margin:'0 auto'}}><h2>Login</h2>{err&&<div style={{color:'red'}}>{err}</div>}<form onSubmit={submit}><div><input className='input' placeholder='Email' value={email} onChange={e=>setEmail(e.target.value)} /></div><div style={{marginTop:8}}><input type='password' className='input' placeholder='Password' value={password} onChange={e=>setPassword(e.target.value)} /></div><div style={{marginTop:12}}><button className='button'>Login</button></div></form></div>); }
